@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="cs">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Financie.io</title>
+
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+        <section class="auth-screen" id="auth-screen">
+        <form class="auth-card" id="auth-form">
+            <h1>My Money</h1>
+            <p>Přihlas se nebo si vytvoř vlastní účet.</p>
+
+            <label>
+                Uživatelské jméno
+                <input id="auth-username" type="text" required>
+            </label>
+            
+            <label id="auth-email-wrapper">
+                Email
+                <input id="auth-email" type="email">
+            </label>
+
+            <label>
+                Heslo
+                <input id="auth-password" type="password" required>
+            </label>
+
+            <p class="auth-error" id="auth-error"></p>
+
+            <button class="primary-button" type="submit" id="login-button">
+                Přihlásit
+            </button>
+
+            <button class="secondary-button" type="button" id="register-button">
+                Vytvořit účet
+            </button>
+            <button class="secondary-button" type="button" id="forgot-password-button">
+                Zapomenuté heslo
+            </button>
+
+            <div class="reset-box hidden" id="reset-box">
+                <label>
+                    Resetovací kód
+                    <input id="reset-code-input" type="text">
+                </label>
+
+                <label>
+                    Nové heslo
+                    <input id="new-password-input" type="password">
+                </label>
+
+                <button class="primary-button" type="button" id="reset-password-button">
+                    Nastavit nové heslo
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <div class="layout hidden" id="main-app">
+
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">▣</div>
+                <h1>My Money</h1>
+
+            </div>
+
+            <nav class="menu">
+                <button class="menu-item active" data-page="overview">⌂ Přehled</button>
+                <button class="menu-item" data-page="trends">↗ Trendy</button>
+                <button class="menu-item" data-page="budget">◎ Rozpočet</button>
+                <button class="menu-item" data-page="transactions">☰ Transakce</button>
+                <button class="menu-item" data-page="settings">⚙ Nastavení</button>
+            </nav>
+
+            <p class="local-note">LOKÁLNÍ VERZE (BEZ CLOUDU)</p>
+        </aside>
+
+        <main class="content">
+            <header class="top">
+                <div>
+                    <h2 id="page-title">Můj peněžní přehled</h2>
+                    <p id="page-subtitle">
+                        Data jsou uložená lokálně v SQLite databázi.
+                    </p>
+                </div>
+
+                <div style="display: flex; gap: 12px;">
+                    <button class="primary-button" id="open-form">
+                        + Přidat záznam
+                    </button>
+
+                    <button class="secondary-button" id="logout-button" type="button">
+                        Odhlásit
+                    </button>
+                </div>
+
+            </header>
+
+            <section id="page-content">
+                Načítám...
+            </section>
+        </main>
+
+    </div>
+
+    <div class="modal hidden" id="transaction-modal">
+        <form class="form-card" id="transaction-form">
+            <h2 id="transaction-form-title">Nový záznam</h2>
+            <input type="hidden" id="transaction-id-input">
+
+
+            <div class="switch">
+                <button type="button" class="switch-button" data-kind="income">
+                    Příjem
+                </button>
+                <button type="button" class="switch-button active" data-kind="expense">
+                    Výdaj
+                </button>
+            </div>
+
+            <label>
+                Kategorie
+                <select id="category-input" required></select>
+            </label>
+
+            <label>
+                Podkategorie
+                <select id="subcategory-input"></select>
+            </label>
+
+            <label>
+                Rozvržení
+                <select id="allocation-input">
+                    <option value="need">Nutnost</option>
+                    <option value="personal">Osobní</option>
+                    <option value="investment">Investice</option>
+                </select>
+            </label>
+
+            <label>
+                Datum transakce
+                <input id="date-input" type="date" required>
+            </label>
+
+            <label>
+                Částka (Kč)
+                <input id="amount-input" type="number" min="1" value="0" required>
+            </label>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="close-form">
+                    Zrušit
+                </button>
+                <button type="submit" class="primary-button">
+                    Uložit
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal hidden" id="category-modal">
+        <form class="form-card" id="category-form">
+            <h2 id="category-form-title">Kategorie</h2>
+
+            <input type="hidden" id="category-id-input">
+            <input type="hidden" id="category-kind-input">
+
+            <label>
+                Název kategorie
+                <input id="category-name-input" type="text" required>
+            </label>
+
+            <label>
+                Barva
+                <input id="category-color-input" type="color" value="#6366f1">
+            </label>
+
+            <label>
+                Podkategorie
+                <textarea
+                    id="category-subcategories-input"
+                    rows="4"
+                    placeholder="Například: Nájem, Energie, Internet"
+                ></textarea>
+            </label>
+
+            <div class="form-actions">
+                <button type="button" class="secondary-button" id="close-category-form">
+                    Zrušit
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Uložit kategorii
+                </button>
+            </div>
+        </form>
+    </div>
+
+
+    <script src="/app.js"></script>
+</body>
+</html>
